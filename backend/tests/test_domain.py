@@ -5,7 +5,7 @@ from fastapi.testclient import TestClient
 import pytest
 from app.core import envelope, ToolError, shape, canonical_call, redact
 from app.main import app
-from app.service import Runner, GOALS, store, run_ablation
+from app.service import Runner, GOALS, database_path, store, run_ablation
 
 client=TestClient(app)
 
@@ -31,6 +31,13 @@ def test_shape_summarizes_scalar_fields_before_text_truncation():
 
 def test_sensitive_fields_are_redacted():
  assert redact({"api_key":"private","token":"private","token_count":42,"tokenizer":"utf8-bytes-div-4-v1","safe":"visible"})=={"api_key":"[REDACTED]","token":"[REDACTED]","token_count":42,"tokenizer":"utf8-bytes-div-4-v1","safe":"visible"}
+
+def test_vercel_database_uses_writable_ephemeral_path_by_default(monkeypatch):
+ monkeypatch.delenv("DATABASE_PATH",raising=False)
+ monkeypatch.setenv("VERCEL","1")
+ assert database_path().as_posix()=="/tmp/tool_response.db"
+ monkeypatch.setenv("DATABASE_PATH","/mnt/data/tool_response.db")
+ assert database_path().as_posix()=="/mnt/data/tool_response.db"
 
 def test_run_cache_key_is_stable_and_scoped():
  assert canonical_call("a",{"x":1},"r")[1]==canonical_call("a",{"x":1},"r")[1]

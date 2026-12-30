@@ -1,4 +1,5 @@
 .env
+.vercel/
 .venv/
 **/__pycache__/
 **/.pytest_cache/
@@ -8,3 +9,4 @@
 backend/data/
 *.db
 *.sqlite
+.env*

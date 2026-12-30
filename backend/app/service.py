@@ -5,7 +5,13 @@ from typing import Any, Literal
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from .core import ToolError, envelope, shape, canonical_call, redact, token_count
 
-DB_PATH=Path(os.environ.get("DATABASE_PATH","./data/tool_response.db"))
+def database_path() -> Path:
+ configured=os.environ.get("DATABASE_PATH")
+ if configured: return Path(configured)
+ if os.environ.get("VERCEL")=="1": return Path("/tmp/tool_response.db")
+ return Path("./data/tool_response.db")
+
+DB_PATH=database_path()
 ToolName=Literal["lookup_ticket","service_status","lookup_build","on_call","release_info","incident","latency","deployment","simulate_transient","simulate_timeout","simulate_fatal"]
 
 class PlannedToolCall(BaseModel):

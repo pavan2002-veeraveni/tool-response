@@ -1,0 +1,11 @@
+.github/
+backend/data/
+backend/**/*.db
+backend/**/*.sqlite
+**/__pycache__/
+**/.pytest_cache/
+**/*.tsbuildinfo
+docs/
+evidence/
+frontend/dist/
+docker-compose.yml

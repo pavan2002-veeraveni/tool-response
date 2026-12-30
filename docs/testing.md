@@ -8,7 +8,7 @@ From `backend/`:
 python -m pytest -q
 ```
 
-The current suite has 15 tests:
+The current suite has 16 tests:
 
 | Area | Coverage |
 |---|---|

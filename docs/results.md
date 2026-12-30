@@ -4,7 +4,7 @@ These are the latest recorded local-fixture results. Regenerate them with `pytho
 
 ## Automated checks
 
-- Backend: **15 tests passed**.
+- Backend: **16 tests passed**.
 - Frontend: `npm ci` and `npm run build` completed successfully.
 - Containers: backend and frontend images built; the Compose UI and Nginx-proxied health endpoint returned HTTP 200.
 - API: health, ten-goal list, standard run, guardrail run, ablation, and persisted traces were exercised.
@@ -40,7 +40,7 @@ This is an evidence-based estimate, not an examiner-awarded score:
 |---|---:|---|
 | Working code | 25 / 25 | Full stack runs in Compose; documented commands and evidence generator work. |
 | Core technique | 18 / 20 | Typed envelopes, budgeted summary/truncation, taxonomy, cache, and ten-goal ablation are implemented; planner/provider are local fixtures, not a live model. |
-| Testing and evidence | 15 / 15 | Fifteen backend tests plus machine-readable runs, traces, and measurements. |
+| Testing and evidence | 15 / 15 | Sixteen backend tests plus machine-readable runs, traces, and measurements. |
 | Robustness | 14 / 15 | Input validation, limits, timeout/retry policies, and thread-safe SQLite access; policies use local fixtures and SQLite remains single-process. |
 | Measurement | 9 / 10 | Success, estimated tokens, and local latency are measured; no real provider cost or latency is available. |
 | Traceability | 9 / 10 | Structured model/tool/cache/guardrail traces; no external model-call traces exist. |

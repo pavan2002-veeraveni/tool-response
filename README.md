@@ -36,6 +36,18 @@ docker compose up --build
 Open `http://localhost:8080`. The API is available at `http://localhost:8000`; interactive API docs are at `/docs`.
 If either port is already in use, set `FRONTEND_PORT` and/or `BACKEND_PORT` before running Compose.
 
+## Live Vercel deployment
+
+The application is live at [https://tool-response-engineering.vercel.app](https://tool-response-engineering.vercel.app). Vercel Services routes the frontend and FastAPI backend under the same origin; `/api/health` is the readiness endpoint.
+
+Deploy updates with the Vercel CLI from the repository root:
+
+```sh
+vercel deploy --prod --yes --project tool-response-engineering
+```
+
+Vercel's function filesystem is ephemeral, so run, trace, and ablation records may disappear after cold starts or across instances. Use a durable database before relying on persistence in production. See [`docs/deployment.md`](docs/deployment.md).
+
 ## Direct development
 
 Backend terminal:

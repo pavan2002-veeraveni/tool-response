@@ -15,6 +15,16 @@ docker compose up --build
 
 Compose publishes host port 8000 for the backend and 8080 for the frontend by default. Set `BACKEND_PORT` and `FRONTEND_PORT` to override those host ports. SQLite persists in the `tool-data` volume. The frontend and backend contexts have `.dockerignore` files to keep caches, local database files, and environment files out of images.
 
+## Vercel deployment
+
+The root `vercel.json` uses Vercel Services to route `/api/*` to the FastAPI service and other paths to the Vite frontend. Deploy the repository root as one Vercel project with the logged-in CLI:
+
+```powershell
+vercel deploy --prod --yes --project tool-response-engineering --create-if-missing
+```
+
+The backend uses `/tmp/tool_response.db` by default on Vercel because the function filesystem is ephemeral; set `DATABASE_PATH` only if a persistent external store is added. Current run, trace, and ablation data is not durable across function cold starts or instances. This deployment is suitable for the deterministic demo, not durable production workloads.
+
 ## GitHub Actions workflow
 
 `.github/workflows/ci-cd.yml` tests the backend and frontend, generates assessment evidence, and publishes both container images to GHCR. After images publish, it can deploy them to existing Azure Container Apps:
