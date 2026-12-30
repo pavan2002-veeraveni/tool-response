@@ -5,6 +5,14 @@ on:
     tags: ['v*']
   pull_request:
   workflow_dispatch:
+    inputs:
+      deploy_target:
+        description: Environment to deploy after build and image publish
+        required: true
+        type: choice
+        options:
+          - staging
+          - production
 
 permissions:
   contents: read
@@ -79,3 +87,75 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha,scope=${{ matrix.component }}
           cache-to: type=gha,mode=max,scope=${{ matrix.component }}
+
+  deploy-azure-container-apps:
+    name: Deploy (${{ inputs.deploy_target || 'staging' }})
+    if: vars.AZURE_DEPLOY_ENABLED == 'true' && ((github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch')
+    needs: publish-images
+    runs-on: ubuntu-latest
+    environment: ${{ inputs.deploy_target || 'staging' }}
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Validate Azure deployment configuration
+        shell: bash
+        env:
+          AZURE_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+          AZURE_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+          AZURE_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+          AZURE_RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+          AZURE_BACKEND_APP: ${{ vars.AZURE_BACKEND_APP }}
+          AZURE_FRONTEND_APP: ${{ vars.AZURE_FRONTEND_APP }}
+          AZURE_BACKEND_API_ORIGIN: ${{ vars.AZURE_BACKEND_API_ORIGIN }}
+          AZURE_FRONTEND_ORIGIN: ${{ vars.AZURE_FRONTEND_ORIGIN }}
+          GHCR_PULL_USERNAME: ${{ secrets.GHCR_PULL_USERNAME }}
+          GHCR_PULL_TOKEN: ${{ secrets.GHCR_PULL_TOKEN }}
+        run: |
+          set -euo pipefail
+          for name in AZURE_CLIENT_ID AZURE_TENANT_ID AZURE_SUBSCRIPTION_ID AZURE_RESOURCE_GROUP AZURE_BACKEND_APP AZURE_FRONTEND_APP AZURE_BACKEND_API_ORIGIN AZURE_FRONTEND_ORIGIN GHCR_PULL_USERNAME GHCR_PULL_TOKEN; do
+            if [[ -z "${!name:-}" ]]; then
+              echo "::error::Missing required deployment setting: $name"
+              exit 1
+            fi
+          done
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      - name: Deploy Azure Container Apps
+        shell: bash
+        env:
+          AZURE_RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+          AZURE_BACKEND_APP: ${{ vars.AZURE_BACKEND_APP }}
+          AZURE_FRONTEND_APP: ${{ vars.AZURE_FRONTEND_APP }}
+          AZURE_BACKEND_API_ORIGIN: ${{ vars.AZURE_BACKEND_API_ORIGIN }}
+          AZURE_FRONTEND_ORIGIN: ${{ vars.AZURE_FRONTEND_ORIGIN }}
+          GHCR_PULL_USERNAME: ${{ secrets.GHCR_PULL_USERNAME }}
+          GHCR_PULL_TOKEN: ${{ secrets.GHCR_PULL_TOKEN }}
+          IMAGE_TAG: sha-${{ github.sha }}
+        run: |
+          set -euo pipefail
+          repository="${GITHUB_REPOSITORY,,}"
+          backend_image="ghcr.io/${repository}-backend:${IMAGE_TAG}"
+          frontend_image="ghcr.io/${repository}-frontend:${IMAGE_TAG}"
+          for app in "$AZURE_BACKEND_APP" "$AZURE_FRONTEND_APP"; do
+            az containerapp registry set \
+              --name "$app" \
+              --resource-group "$AZURE_RESOURCE_GROUP" \
+              --server ghcr.io \
+              --username "$GHCR_PULL_USERNAME" \
+              --password "$GHCR_PULL_TOKEN" >/dev/null
+          done
+          az containerapp update \
+            --name "$AZURE_BACKEND_APP" \
+            --resource-group "$AZURE_RESOURCE_GROUP" \
+            --image "$backend_image" \
+            --set-env-vars "FRONTEND_ORIGIN=${AZURE_FRONTEND_ORIGIN}"
+          az containerapp update \
+            --name "$AZURE_FRONTEND_APP" \
+            --resource-group "$AZURE_RESOURCE_GROUP" \
+            --image "$frontend_image" \
+            --set-env-vars "BACKEND_API_ORIGIN=${AZURE_BACKEND_API_ORIGIN}"
+          curl --fail --silent --show-error --retry 12 --retry-delay 5 --retry-connrefused "${AZURE_FRONTEND_ORIGIN%/}/api/health"

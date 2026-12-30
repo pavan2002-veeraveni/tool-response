@@ -17,11 +17,37 @@ Compose publishes host port 8000 for the backend and 8080 for the frontend by de
 
 ## GitHub Actions workflow
 
-`.github/workflows/ci-cd.yml` has three jobs:
+`.github/workflows/ci-cd.yml` tests the backend and frontend, generates assessment evidence, and publishes both container images to GHCR. After images publish, it can deploy them to existing Azure Container Apps:
 
-1. `backend`: setup Python 3.12, install `backend/requirements.txt`, run pytest and the assessment script, then upload the evidence JSON.
-2. `frontend`: setup Node 22, run `npm ci`, and build the Vite app.
-3. `publish-images`: only after both checks pass, matrix-build backend and frontend images and push them to GHCR.
+- Pushes to `main` deploy staging automatically when the repository variable `AZURE_DEPLOY_ENABLED` is set to `true`.
+- `workflow_dispatch` offers a `staging` or `production` target. Production runs use the `production` GitHub Environment; configure required reviewers there to enforce approval.
+- Both app images are updated by commit SHA, then the frontend `/api/health` route is smoke-tested.
+
+The app must first be provisioned in Azure; this workflow updates existing Container Apps and does not create Azure resources. Until configured, deployments remain disabled because `AZURE_DEPLOY_ENABLED` is unset.
+
+Configure GitHub Environments named `staging` and `production`, and add these **environment secrets** to each:
+
+```text
+AZURE_CLIENT_ID
+AZURE_TENANT_ID
+AZURE_SUBSCRIPTION_ID
+GHCR_PULL_USERNAME
+GHCR_PULL_TOKEN
+```
+
+Use an Azure federated identity credential (OIDC; no client secret) with subjects `repo:pavan2002-veeraveni/tool-response:environment:staging` and `repo:pavan2002-veeraveni/tool-response:environment:production`. Grant it permission to update the target Container Apps. `GHCR_PULL_TOKEN` should be a package-read-only token that can pull this repository's private GHCR packages.
+
+Add these **environment variables** for each environment:
+
+```text
+AZURE_RESOURCE_GROUP
+AZURE_BACKEND_APP
+AZURE_FRONTEND_APP
+AZURE_BACKEND_API_ORIGIN
+AZURE_FRONTEND_ORIGIN
+```
+
+The backend and frontend apps must already exist in a network configuration where the frontend can reach the backend API origin. The frontend image accepts `BACKEND_API_ORIGIN` at runtime; Compose defaults it to `http://backend:8000`. Configure staging and production values independently. `AZURE_FRONTEND_ORIGIN` is the public frontend origin, including `https://`, and is used for backend CORS and the post-deploy health check.
 
 The pipeline runs for pushes to `main` or `master`, version tags matching `v*`, pull requests, and manual dispatch. Pull requests validate only; image publishing is skipped. Push and manual runs can publish these packages:
 
@@ -34,4 +60,4 @@ Images receive branch/tag and `sha-<commit>` tags. Publishing uses the workflow'
 
 ## Deployment boundary
 
-The workflow delivers images to GHCR; it does not deploy them to a hosting account. No target platform, deployment credentials, or runtime environment was specified. Configure package visibility and any production rollout policy in the target environment. Production deployments should also evaluate persistent database requirements, TLS/ingress, process health checks, and concurrency controls.
+The deployment workflow does not provision infrastructure or configure Azure federated credentials, GHCR package access, ingress, GitHub Environment approvals, or persistent storage. The application currently uses SQLite: production must mount durable storage, set `DATABASE_PATH` to that mount, and keep the backend to a single replica. Without those settings, run data can be lost when an instance is replaced. Production operators should also configure TLS/ingress, health checks, and rollback policy.
