@@ -89,7 +89,7 @@ jobs:
           cache-to: type=gha,mode=max,scope=${{ matrix.component }}
 
   deploy-azure-container-apps:
-    name: Deploy (${{ inputs.deploy_target || 'staging' }})
+    name: Deploy staging or production
     if: vars.AZURE_DEPLOY_ENABLED == 'true' && ((github.event_name == 'push' && github.ref == 'refs/heads/main') || github.event_name == 'workflow_dispatch')
     needs: publish-images
     runs-on: ubuntu-latest
