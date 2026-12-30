@@ -1,0 +1,859 @@
+[
+  {
+    "scenario": "standard",
+    "run_id": "689a9d93-94d5-43dd-a8ab-a289d74b4924",
+    "summary": {
+      "success": true,
+      "steps": 1,
+      "step_cap": 4,
+      "tool_calls": 1,
+      "cache_hits": 0,
+      "tokens": 20,
+      "mode": "shaped",
+      "fixture": "deterministic local fixture"
+    },
+    "calls": [
+      {
+        "tool": "lookup_ticket",
+        "arguments": {
+          "ticket_id": "T-104"
+        },
+        "response": {
+          "ok": true,
+          "data": {
+            "ticket_id": "T-104",
+            "owner": "Mina Chen",
+            "status": "open",
+            "priority": "normal",
+            "history": [
+              "created",
+              "triaged"
+            ]
+          },
+          "error": null,
+          "meta": {
+            "duration_ms": 0.015,
+            "source": "deterministic-local-fixture"
+          }
+        },
+        "cache_hit": false,
+        "attempts": 0,
+        "observation": {
+          "content": {
+            "ticket_id": "T-104",
+            "owner": "Mina Chen",
+            "status": "open",
+            "priority": "normal"
+          },
+          "token_count": 20,
+          "budget": 20,
+          "truncated": true,
+          "summarized": true,
+          "tokenizer": "utf8-bytes-div-4-v1",
+          "validation": "valid"
+        }
+      }
+    ],
+    "traces": [
+      {
+        "id": 3591,
+        "run_id": "689a9d93-94d5-43dd-a8ab-a289d74b4924",
+        "ts": 1798618022.5319502,
+        "event": "model.output",
+        "payload": "{\"valid\": true, \"fixture\": \"local-planner\", \"tool\": \"lookup_ticket\", \"arguments\": {\"ticket_id\": \"T-104\"}}"
+      },
+      {
+        "id": 3592,
+        "run_id": "689a9d93-94d5-43dd-a8ab-a289d74b4924",
+        "ts": 1798618022.5394297,
+        "event": "cache.miss",
+        "payload": "{\"tool\": \"lookup_ticket\", \"cache_key\": \"240ae5d0ad1644e0fe47c578dc04760a868739642d2c402404db6a852c9df7e7\"}"
+      },
+      {
+        "id": 3593,
+        "run_id": "689a9d93-94d5-43dd-a8ab-a289d74b4924",
+        "ts": 1798618022.5466945,
+        "event": "tool.result",
+        "payload": "{\"tool\": \"lookup_ticket\", \"response\": {\"ok\": true, \"data\": {\"ticket_id\": \"T-104\", \"owner\": \"Mina Chen\", \"status\": \"open\", \"priority\": \"normal\", \"history\": [\"created\", \"triaged\"]}, \"error\": null, \"meta\": {\"duration_ms\": 0.015, \"source\": \"deterministic-local-fixture\"}}, \"attempts\": 0}"
+      },
+      {
+        "id": 3594,
+        "run_id": "689a9d93-94d5-43dd-a8ab-a289d74b4924",
+        "ts": 1798618022.5561016,
+        "event": "observation.shaped",
+        "payload": "{\"tool\": \"lookup_ticket\", \"observation\": {\"content\": {\"ticket_id\": \"T-104\", \"owner\": \"Mina Chen\", \"status\": \"open\", \"priority\": \"normal\"}, \"token_count\": 20, \"budget\": 20, \"truncated\": true, \"summarized\": true, \"tokenizer\": \"utf8-bytes-div-4-v1\", \"validation\": \"valid\"}}"
+      },
+      {
+        "id": 3595,
+        "run_id": "689a9d93-94d5-43dd-a8ab-a289d74b4924",
+        "ts": 1798618022.566407,
+        "event": "budget.truncated",
+        "payload": "{\"tool\": \"lookup_ticket\", \"budget\": 20, \"token_count\": 20}"
+      },
+      {
+        "id": 3596,
+        "run_id": "689a9d93-94d5-43dd-a8ab-a289d74b4924",
+        "ts": 1798618022.5722184,
+        "event": "run.completed",
+        "payload": "{\"success\": true, \"steps\": 1}"
+      }
+    ]
+  },
+  {
+    "scenario": "guardrails",
+    "run_id": "342bc0d7-5d35-4904-a024-04b87300b94a",
+    "summary": {
+      "success": false,
+      "steps": 4,
+      "step_cap": 4,
+      "tool_calls": 4,
+      "cache_hits": 0,
+      "tokens": 66,
+      "mode": "shaped",
+      "fixture": "deterministic local fixture"
+    },
+    "calls": [
+      {
+        "tool": "[quarantined]",
+        "arguments": {},
+        "response": {
+          "ok": false,
+          "data": null,
+          "error": {
+            "code": "INVALID_MODEL_OUTPUT",
+            "category": "user_fixable",
+            "message": "Tool request failed schema validation",
+            "retryable": false,
+            "details": null
+          },
+          "meta": {}
+        },
+        "cache_hit": false,
+        "attempts": 0,
+        "observation": {
+          "content": {
+            "truncated": true,
+            "preview": "{\"error\":{\"category\":\"user_fixable\",\"cod"
+          },
+          "token_count": 20,
+          "budget": 20,
+          "truncated": true,
+          "summarized": false,
+          "tokenizer": "utf8-bytes-div-4-v1",
+          "validation": "valid"
+        }
+      },
+      {
+        "tool": "simulate_transient",
+        "arguments": {},
+        "response": {
+          "ok": true,
+          "data": {
+            "status": "recovered"
+          },
+          "error": null,
+          "meta": {
+            "duration_ms": 321.984,
+            "attempts": 2
+          }
+        },
+        "cache_hit": false,
+        "attempts": 2,
+        "observation": {
+          "content": {
+            "status": "recovered"
+          },
+          "token_count": 6,
+          "budget": 20,
+          "truncated": false,
+          "summarized": false,
+          "tokenizer": "utf8-bytes-div-4-v1",
+          "validation": "valid"
+        }
+      },
+      {
+        "tool": "simulate_timeout",
+        "arguments": {},
+        "response": {
+          "ok": false,
+          "data": null,
+          "error": {
+            "code": "TOOL_TIMEOUT",
+            "category": "transient",
+            "message": "Timed out; automatic retry is disabled to avoid duplicate work",
+            "retryable": false,
+            "details": null
+          },
+          "meta": {
+            "duration_ms": 251.644,
+            "attempts": 1,
+            "timeout_ms": 250
+          }
+        },
+        "cache_hit": false,
+        "attempts": 0,
+        "observation": {
+          "content": {
+            "truncated": true,
+            "preview": "{\"error\":{\"category\":\"transient\",\"code\":"
+          },
+          "token_count": 20,
+          "budget": 20,
+          "truncated": true,
+          "summarized": false,
+          "tokenizer": "utf8-bytes-div-4-v1",
+          "validation": "valid"
+        }
+      },
+      {
+        "tool": "simulate_fatal",
+        "arguments": {},
+        "response": {
+          "ok": false,
+          "data": null,
+          "error": {
+            "code": "TOOL_UNAVAILABLE",
+            "category": "fatal",
+            "message": "The requested fixture tool is unavailable",
+            "retryable": false,
+            "details": null
+          },
+          "meta": {}
+        },
+        "cache_hit": false,
+        "attempts": 0,
+        "observation": {
+          "content": {
+            "truncated": true,
+            "preview": "{\"error\":{\"category\":\"fatal\",\"code\":\"TOO"
+          },
+          "token_count": 20,
+          "budget": 20,
+          "truncated": true,
+          "summarized": false,
+          "tokenizer": "utf8-bytes-div-4-v1",
+          "validation": "valid"
+        }
+      }
+    ],
+    "traces": [
+      {
+        "id": 3597,
+        "run_id": "342bc0d7-5d35-4904-a024-04b87300b94a",
+        "ts": 1798618022.5993521,
+        "event": "model.output",
+        "payload": "{\"valid\": false, \"fixture\": \"local-planner\"}"
+      },
+      {
+        "id": 3598,
+        "run_id": "342bc0d7-5d35-4904-a024-04b87300b94a",
+        "ts": 1798618022.6051507,
+        "event": "model.quarantine",
+        "payload": "{\"reason\": \"tool request failed schema validation\", \"reinject\": false}"
+      },
+      {
+        "id": 3599,
+        "run_id": "342bc0d7-5d35-4904-a024-04b87300b94a",
+        "ts": 1798618022.6111622,
+        "event": "observation.shaped",
+        "payload": "{\"tool\": \"simulate_invalid\", \"observation\": {\"content\": {\"truncated\": true, \"preview\": \"{\\\"error\\\":{\\\"category\\\":\\\"user_fixable\\\",\\\"cod\"}, \"token_count\": 20, \"budget\": 20, \"truncated\": true, \"summarized\": false, \"tokenizer\": \"utf8-bytes-div-4-v1\", \"validation\": \"valid\"}}"
+      },
+      {
+        "id": 3600,
+        "run_id": "342bc0d7-5d35-4904-a024-04b87300b94a",
+        "ts": 1798618022.618,
+        "event": "budget.truncated",
+        "payload": "{\"tool\": \"simulate_invalid\", \"budget\": 20, \"token_count\": 20}"
+      },
+      {
+        "id": 3601,
+        "run_id": "342bc0d7-5d35-4904-a024-04b87300b94a",
+        "ts": 1798618022.6236393,
+        "event": "model.output",
+        "payload": "{\"valid\": true, \"fixture\": \"local-planner\", \"tool\": \"simulate_transient\", \"arguments\": {}}"
+      },
+      {
+        "id": 3602,
+        "run_id": "342bc0d7-5d35-4904-a024-04b87300b94a",
+        "ts": 1798618022.628909,
+        "event": "cache.miss",
+        "payload": "{\"tool\": \"simulate_transient\", \"cache_key\": \"6c36c74ea7d84c99525608f16ded5b7dacd7795566f73c1576f789d6021a66a2\"}"
+      },
+      {
+        "id": 3603,
+        "run_id": "342bc0d7-5d35-4904-a024-04b87300b94a",
+        "ts": 1798618022.634287,
+        "event": "tool.attempt",
+        "payload": "{\"tool\": \"simulate_transient\", \"attempt\": 1, \"response\": {\"ok\": false, \"data\": null, \"error\": {\"code\": \"TEMPORARY_UNAVAILABLE\", \"category\": \"transient\", \"message\": \"Temporary fixture failure\", \"retryable\": true, \"details\": null}, \"meta\": {}}}"
+      },
+      {
+        "id": 3604,
+        "run_id": "342bc0d7-5d35-4904-a024-04b87300b94a",
+        "ts": 1798618022.6397192,
+        "event": "tool.retry",
+        "payload": "{\"attempt\": 1, \"delay_ms\": 100, \"max_attempts\": 3}"
+      },
+      {
+        "id": 3605,
+        "run_id": "342bc0d7-5d35-4904-a024-04b87300b94a",
+        "ts": 1798618022.74531,
+        "event": "tool.attempt",
+        "payload": "{\"tool\": \"simulate_transient\", \"attempt\": 2, \"response\": {\"ok\": false, \"data\": null, \"error\": {\"code\": \"TEMPORARY_UNAVAILABLE\", \"category\": \"transient\", \"message\": \"Temporary fixture failure\", \"retryable\": true, \"details\": null}, \"meta\": {}}}"
+      },
+      {
+        "id": 3606,
+        "run_id": "342bc0d7-5d35-4904-a024-04b87300b94a",
+        "ts": 1798618022.750612,
+        "event": "tool.retry",
+        "payload": "{\"attempt\": 2, \"delay_ms\": 200, \"max_attempts\": 3}"
+      },
+      {
+        "id": 3607,
+        "run_id": "342bc0d7-5d35-4904-a024-04b87300b94a",
+        "ts": 1798618022.9562926,
+        "event": "tool.result",
+        "payload": "{\"tool\": \"simulate_transient\", \"response\": {\"ok\": true, \"data\": {\"status\": \"recovered\"}, \"error\": null, \"meta\": {\"duration_ms\": 321.984, \"attempts\": 2}}, \"attempts\": 2}"
+      },
+      {
+        "id": 3608,
+        "run_id": "342bc0d7-5d35-4904-a024-04b87300b94a",
+        "ts": 1798618022.962696,
+        "event": "observation.shaped",
+        "payload": "{\"tool\": \"simulate_transient\", \"observation\": {\"content\": {\"status\": \"recovered\"}, \"token_count\": 6, \"budget\": 20, \"truncated\": false, \"summarized\": false, \"tokenizer\": \"utf8-bytes-div-4-v1\", \"validation\": \"valid\"}}"
+      },
+      {
+        "id": 3609,
+        "run_id": "342bc0d7-5d35-4904-a024-04b87300b94a",
+        "ts": 1798618022.968416,
+        "event": "model.output",
+        "payload": "{\"valid\": true, \"fixture\": \"local-planner\", \"tool\": \"simulate_timeout\", \"arguments\": {}}"
+      },
+      {
+        "id": 3610,
+        "run_id": "342bc0d7-5d35-4904-a024-04b87300b94a",
+        "ts": 1798618022.9735208,
+        "event": "cache.miss",
+        "payload": "{\"tool\": \"simulate_timeout\", \"cache_key\": \"36641e94fc3a1b4af6e51cfe00c227be8ab1e010a460a2483a466d6058503a27\"}"
+      },
+      {
+        "id": 3611,
+        "run_id": "342bc0d7-5d35-4904-a024-04b87300b94a",
+        "ts": 1798618023.23061,
+        "event": "tool.timeout",
+        "payload": "{\"timeout_ms\": 250, \"duration_ms\": 251.644}"
+      },
+      {
+        "id": 3612,
+        "run_id": "342bc0d7-5d35-4904-a024-04b87300b94a",
+        "ts": 1798618023.2365098,
+        "event": "tool.result",
+        "payload": "{\"tool\": \"simulate_timeout\", \"response\": {\"ok\": false, \"data\": null, \"error\": {\"code\": \"TOOL_TIMEOUT\", \"category\": \"transient\", \"message\": \"Timed out; automatic retry is disabled to avoid duplicate work\", \"retryable\": false, \"details\": null}, \"meta\": {\"duration_ms\": 251.644, \"attempts\": 1, \"timeout_ms\": 250}}, \"attempts\": 0}"
+      },
+      {
+        "id": 3613,
+        "run_id": "342bc0d7-5d35-4904-a024-04b87300b94a",
+        "ts": 1798618023.2426445,
+        "event": "observation.shaped",
+        "payload": "{\"tool\": \"simulate_timeout\", \"observation\": {\"content\": {\"truncated\": true, \"preview\": \"{\\\"error\\\":{\\\"category\\\":\\\"transient\\\",\\\"code\\\":\"}, \"token_count\": 20, \"budget\": 20, \"truncated\": true, \"summarized\": false, \"tokenizer\": \"utf8-bytes-div-4-v1\", \"validation\": \"valid\"}}"
+      },
+      {
+        "id": 3614,
+        "run_id": "342bc0d7-5d35-4904-a024-04b87300b94a",
+        "ts": 1798618023.2490194,
+        "event": "budget.truncated",
+        "payload": "{\"tool\": \"simulate_timeout\", \"budget\": 20, \"token_count\": 20}"
+      },
+      {
+        "id": 3615,
+        "run_id": "342bc0d7-5d35-4904-a024-04b87300b94a",
+        "ts": 1798618023.2555108,
+        "event": "model.output",
+        "payload": "{\"valid\": true, \"fixture\": \"local-planner\", \"tool\": \"simulate_fatal\", \"arguments\": {}}"
+      },
+      {
+        "id": 3616,
+        "run_id": "342bc0d7-5d35-4904-a024-04b87300b94a",
+        "ts": 1798618023.261942,
+        "event": "cache.miss",
+        "payload": "{\"tool\": \"simulate_fatal\", \"cache_key\": \"998d51a16f23f608819411652e0f5a426c36f3fcc7c2fe5ddc5d080b837554ea\"}"
+      },
+      {
+        "id": 3617,
+        "run_id": "342bc0d7-5d35-4904-a024-04b87300b94a",
+        "ts": 1798618023.2681537,
+        "event": "tool.result",
+        "payload": "{\"tool\": \"simulate_fatal\", \"response\": {\"ok\": false, \"data\": null, \"error\": {\"code\": \"TOOL_UNAVAILABLE\", \"category\": \"fatal\", \"message\": \"The requested fixture tool is unavailable\", \"retryable\": false, \"details\": null}, \"meta\": {}}, \"attempts\": 0}"
+      },
+      {
+        "id": 3618,
+        "run_id": "342bc0d7-5d35-4904-a024-04b87300b94a",
+        "ts": 1798618023.274368,
+        "event": "observation.shaped",
+        "payload": "{\"tool\": \"simulate_fatal\", \"observation\": {\"content\": {\"truncated\": true, \"preview\": \"{\\\"error\\\":{\\\"category\\\":\\\"fatal\\\",\\\"code\\\":\\\"TOO\"}, \"token_count\": 20, \"budget\": 20, \"truncated\": true, \"summarized\": false, \"tokenizer\": \"utf8-bytes-div-4-v1\", \"validation\": \"valid\"}}"
+      },
+      {
+        "id": 3619,
+        "run_id": "342bc0d7-5d35-4904-a024-04b87300b94a",
+        "ts": 1798618023.2801933,
+        "event": "budget.truncated",
+        "payload": "{\"tool\": \"simulate_fatal\", \"budget\": 20, \"token_count\": 20}"
+      },
+      {
+        "id": 3620,
+        "run_id": "342bc0d7-5d35-4904-a024-04b87300b94a",
+        "ts": 1798618023.2860098,
+        "event": "agent.step_cap",
+        "payload": "{\"step_cap\": 4, \"stopped\": true}"
+      }
+    ]
+  },
+  {
+    "scenario": "cache-demonstration",
+    "first_call_cache_hit": false,
+    "repeated_call_cache_hit": true,
+    "response_envelope": {
+      "ok": true,
+      "data": {
+        "ticket_id": "T-104",
+        "owner": "Mina Chen",
+        "status": "open",
+        "priority": "normal",
+        "history": [
+          "created",
+          "triaged"
+        ]
+      },
+      "error": null,
+      "meta": {
+        "duration_ms": 0.019,
+        "source": "deterministic-local-fixture"
+      }
+    },
+    "traces": [
+      {
+        "id": 3621,
+        "run_id": "assessment-cache-hit-9c138b1a-c969-41fb-9c21-1516f2f790fa",
+        "ts": 1798618023.2985725,
+        "event": "cache.miss",
+        "payload": "{\"tool\": \"lookup_ticket\", \"cache_key\": \"16a35af60cfbabc2884a3bbc28605ca444f1500c664dcc223a1e0440af540cca\"}"
+      },
+      {
+        "id": 3622,
+        "run_id": "assessment-cache-hit-9c138b1a-c969-41fb-9c21-1516f2f790fa",
+        "ts": 1798618023.3086326,
+        "event": "tool.result",
+        "payload": "{\"tool\": \"lookup_ticket\", \"response\": {\"ok\": true, \"data\": {\"ticket_id\": \"T-104\", \"owner\": \"Mina Chen\", \"status\": \"open\", \"priority\": \"normal\", \"history\": [\"created\", \"triaged\"]}, \"error\": null, \"meta\": {\"duration_ms\": 0.019, \"source\": \"deterministic-local-fixture\"}}, \"attempts\": 0}"
+      },
+      {
+        "id": 3623,
+        "run_id": "assessment-cache-hit-9c138b1a-c969-41fb-9c21-1516f2f790fa",
+        "ts": 1798618023.3145263,
+        "event": "cache.hit",
+        "payload": "{\"tool\": \"lookup_ticket\", \"cache_key\": \"16a35af60cfbabc2884a3bbc28605ca444f1500c664dcc223a1e0440af540cca\"}"
+      }
+    ]
+  },
+  {
+    "ablation": {
+      "methodology": "Ten fixed fixture goals; raw payloads are compared with observations shaped to a 20-token budget. The expected-substring rubric is evaluated against each mode's actual observation. Offline token estimate is ceil(UTF-8 bytes / 4). Timings measure local lookup and are not representative of a provider.",
+      "observation_budget": 20,
+      "raw": {
+        "successes": 10,
+        "goals": 10,
+        "success_rate": 1.0,
+        "mean_tokens": 18.4,
+        "mean_duration_ms": 0.01,
+        "total_tool_calls": 10,
+        "total_retries": 0
+      },
+      "shaped": {
+        "successes": 10,
+        "goals": 10,
+        "success_rate": 1.0,
+        "mean_tokens": 16.7,
+        "mean_duration_ms": 0.01,
+        "total_tool_calls": 10,
+        "total_retries": 0
+      },
+      "goals": [
+        {
+          "goal_id": "G01",
+          "goal": "Find the owner of ticket T-104",
+          "modes": {
+            "raw": {
+              "run_id": "401c88b3-014b-48b8-a795-5b37af995d1e",
+              "success": true,
+              "observation": {
+                "ticket_id": "T-104",
+                "owner": "Mina Chen",
+                "status": "open",
+                "priority": "normal",
+                "history": [
+                  "created",
+                  "triaged"
+                ]
+              },
+              "tokens": 28,
+              "truncated": false,
+              "summarized": false,
+              "tool_calls": 1,
+              "retries": 0,
+              "duration_ms": 0.009
+            },
+            "shaped": {
+              "run_id": "f2b9ec1b-440a-4524-9990-4f4aadc45840",
+              "success": true,
+              "observation": {
+                "ticket_id": "T-104",
+                "owner": "Mina Chen",
+                "status": "open",
+                "priority": "normal"
+              },
+              "tokens": 20,
+              "truncated": true,
+              "summarized": true,
+              "tool_calls": 1,
+              "retries": 0,
+              "duration_ms": 0.011
+            }
+          }
+        },
+        {
+          "goal_id": "G02",
+          "goal": "Find priority of ticket T-207",
+          "modes": {
+            "raw": {
+              "run_id": "ef068ba8-0bf0-4615-ace2-cc9a36ef6015",
+              "success": true,
+              "observation": {
+                "ticket_id": "T-207",
+                "owner": "Owen Lee",
+                "status": "open",
+                "priority": "high"
+              },
+              "tokens": 19,
+              "truncated": false,
+              "summarized": false,
+              "tool_calls": 1,
+              "retries": 0,
+              "duration_ms": 0.011
+            },
+            "shaped": {
+              "run_id": "a483a26e-8517-4b11-88cf-bfe064b509ff",
+              "success": true,
+              "observation": {
+                "ticket_id": "T-207",
+                "owner": "Owen Lee",
+                "status": "open",
+                "priority": "high"
+              },
+              "tokens": 19,
+              "truncated": false,
+              "summarized": false,
+              "tool_calls": 1,
+              "retries": 0,
+              "duration_ms": 0.011
+            }
+          }
+        },
+        {
+          "goal_id": "G03",
+          "goal": "Look up ticket T-311",
+          "modes": {
+            "raw": {
+              "run_id": "7acb93fb-2ad9-41cd-8816-fd17fe578b48",
+              "success": true,
+              "observation": {
+                "ticket_id": "T-311",
+                "owner": "Sam Rivera",
+                "status": "resolved",
+                "priority": "low"
+              },
+              "tokens": 20,
+              "truncated": false,
+              "summarized": false,
+              "tool_calls": 1,
+              "retries": 0,
+              "duration_ms": 0.009
+            },
+            "shaped": {
+              "run_id": "1d67bc5f-58c8-4255-a3e6-f56efdc41048",
+              "success": true,
+              "observation": {
+                "ticket_id": "T-311",
+                "owner": "Sam Rivera",
+                "status": "resolved",
+                "priority": "low"
+              },
+              "tokens": 20,
+              "truncated": false,
+              "summarized": false,
+              "tool_calls": 1,
+              "retries": 0,
+              "duration_ms": 0.009
+            }
+          }
+        },
+        {
+          "goal_id": "G04",
+          "goal": "Find service status",
+          "modes": {
+            "raw": {
+              "run_id": "b4dc878c-83e9-46bf-af8d-e8869e825cb8",
+              "success": true,
+              "observation": {
+                "service": "payments",
+                "status": "operational",
+                "region": "global",
+                "checks": [
+                  "api",
+                  "queue",
+                  "database"
+                ]
+              },
+              "tokens": 25,
+              "truncated": false,
+              "summarized": false,
+              "tool_calls": 1,
+              "retries": 0,
+              "duration_ms": 0.011
+            },
+            "shaped": {
+              "run_id": "807a4f95-9e32-4028-b21a-46370503fb00",
+              "success": true,
+              "observation": {
+                "service": "payments",
+                "status": "operational",
+                "region": "global"
+              },
+              "tokens": 16,
+              "truncated": true,
+              "summarized": true,
+              "tool_calls": 1,
+              "retries": 0,
+              "duration_ms": 0.012
+            }
+          }
+        },
+        {
+          "goal_id": "G05",
+          "goal": "Find build 8421 result",
+          "modes": {
+            "raw": {
+              "run_id": "31a5f380-e0b9-49fa-8440-243482f777a5",
+              "success": true,
+              "observation": {
+                "build_id": "8421",
+                "result": "passed",
+                "duration_seconds": 183
+              },
+              "tokens": 15,
+              "truncated": false,
+              "summarized": false,
+              "tool_calls": 1,
+              "retries": 0,
+              "duration_ms": 0.008
+            },
+            "shaped": {
+              "run_id": "e16af9c9-d889-41ad-8742-ede5df58eb95",
+              "success": true,
+              "observation": {
+                "build_id": "8421",
+                "result": "passed",
+                "duration_seconds": 183
+              },
+              "tokens": 15,
+              "truncated": false,
+              "summarized": false,
+              "tool_calls": 1,
+              "retries": 0,
+              "duration_ms": 0.011
+            }
+          }
+        },
+        {
+          "goal_id": "G06",
+          "goal": "Get on-call contact",
+          "modes": {
+            "raw": {
+              "run_id": "ba0157f1-54cf-4e52-a3e7-b8cdf0e924c9",
+              "success": true,
+              "observation": {
+                "team": "platform",
+                "contact": "Jules Park",
+                "rotation": "primary"
+              },
+              "tokens": 16,
+              "truncated": false,
+              "summarized": false,
+              "tool_calls": 1,
+              "retries": 0,
+              "duration_ms": 0.01
+            },
+            "shaped": {
+              "run_id": "b4d75b5a-a284-4022-ac63-f89424bbab38",
+              "success": true,
+              "observation": {
+                "team": "platform",
+                "contact": "Jules Park",
+                "rotation": "primary"
+              },
+              "tokens": 16,
+              "truncated": false,
+              "summarized": false,
+              "tool_calls": 1,
+              "retries": 0,
+              "duration_ms": 0.009
+            }
+          }
+        },
+        {
+          "goal_id": "G07",
+          "goal": "Get current release",
+          "modes": {
+            "raw": {
+              "run_id": "925028a3-9881-4f28-ab5f-c1f05a8c5ac3",
+              "success": true,
+              "observation": {
+                "service": "web",
+                "version": "v2.8.1",
+                "channel": "stable"
+              },
+              "tokens": 14,
+              "truncated": false,
+              "summarized": false,
+              "tool_calls": 1,
+              "retries": 0,
+              "duration_ms": 0.011
+            },
+            "shaped": {
+              "run_id": "f3e97977-b54e-4945-a045-ea3b68930712",
+              "success": true,
+              "observation": {
+                "service": "web",
+                "version": "v2.8.1",
+                "channel": "stable"
+              },
+              "tokens": 14,
+              "truncated": false,
+              "summarized": false,
+              "tool_calls": 1,
+              "retries": 0,
+              "duration_ms": 0.01
+            }
+          }
+        },
+        {
+          "goal_id": "G08",
+          "goal": "Find incident INC-9 status",
+          "modes": {
+            "raw": {
+              "run_id": "a440d3e2-7f36-480e-8640-1c0c7386dc6d",
+              "success": true,
+              "observation": {
+                "incident_id": "INC-9",
+                "status": "monitoring",
+                "severity": "SEV-3"
+              },
+              "tokens": 16,
+              "truncated": false,
+              "summarized": false,
+              "tool_calls": 1,
+              "retries": 0,
+              "duration_ms": 0.01
+            },
+            "shaped": {
+              "run_id": "33ce4d01-5c8e-44f0-9dd7-a87734079456",
+              "success": true,
+              "observation": {
+                "incident_id": "INC-9",
+                "status": "monitoring",
+                "severity": "SEV-3"
+              },
+              "tokens": 16,
+              "truncated": false,
+              "summarized": false,
+              "tool_calls": 1,
+              "retries": 0,
+              "duration_ms": 0.01
+            }
+          }
+        },
+        {
+          "goal_id": "G09",
+          "goal": "Get region latency",
+          "modes": {
+            "raw": {
+              "run_id": "1b1cb1a8-e61a-455b-8bb0-57c462829efa",
+              "success": true,
+              "observation": {
+                "region": "us-east",
+                "latency": "42 ms",
+                "sample_window": "5m"
+              },
+              "tokens": 15,
+              "truncated": false,
+              "summarized": false,
+              "tool_calls": 1,
+              "retries": 0,
+              "duration_ms": 0.012
+            },
+            "shaped": {
+              "run_id": "542f81e1-1b28-4b3f-958e-03e30ba8e969",
+              "success": true,
+              "observation": {
+                "region": "us-east",
+                "latency": "42 ms",
+                "sample_window": "5m"
+              },
+              "tokens": 15,
+              "truncated": false,
+              "summarized": false,
+              "tool_calls": 1,
+              "retries": 0,
+              "duration_ms": 0.01
+            }
+          }
+        },
+        {
+          "goal_id": "G10",
+          "goal": "Find deployment owner",
+          "modes": {
+            "raw": {
+              "run_id": "0ac02ec3-0c41-4eec-839d-f583d983271b",
+              "success": true,
+              "observation": {
+                "deployment_id": "D-18",
+                "owner": "Ari Patel",
+                "status": "complete"
+              },
+              "tokens": 16,
+              "truncated": false,
+              "summarized": false,
+              "tool_calls": 1,
+              "retries": 0,
+              "duration_ms": 0.01
+            },
+            "shaped": {
+              "run_id": "049c3410-4bcf-4342-a705-9a687ee312be",
+              "success": true,
+              "observation": {
+                "deployment_id": "D-18",
+                "owner": "Ari Patel",
+                "status": "complete"
+              },
+              "tokens": 16,
+              "truncated": false,
+              "summarized": false,
+              "tool_calls": 1,
+              "retries": 0,
+              "duration_ms": 0.01
+            }
+          }
+        }
+      ],
+      "fixture": "deterministic local fixture",
+      "id": "1fe7c5ba-bea8-4383-b537-c8807a5ddcb2"
+    }
+  }
+]
