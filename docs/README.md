@@ -4,6 +4,7 @@ This folder documents the current Tool Response Engineering application. The sou
 
 ## Guides
 
+- [Complete project assessment](project-assessment.md) — end-to-end requirements mapping, architecture, API/data model, function calling, reliability, setup, test results, evidence, limitations, and submission status.
 - [Codebase map](codebase.md) — files, modules, and responsibilities.
 - [System design](system-design.md) — runtime components, request flows, storage, and boundaries.
 - [Implementation](implementation.md) — envelopes, shaping, validation, errors, retries, cache, traces, and ablation.
